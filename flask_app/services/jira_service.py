@@ -17,26 +17,6 @@ def create_jira():
     "Accept": "application/json",
     "Content-Type": "application/json"
     }
-    responsemeta = requests.request(
-    "GET",
-    f"{jira_url}/rest/api/3/issue/createmeta/MPDT/issuetypes",
-    headers=headers,
-    auth=auth
-    )
-    data = responsemeta.json()
-    issue_types = data["issueTypes"]
-
-    issue_types_formatted = []
-
-    for issue in issue_types:
-        issue_types_formatted.append({
-            "id": issue["id"],
-            "name": issue["name"],
-            "description": issue["description"]
-        })
-    print(issue_types_formatted)
-    payload_issue_type = issue_types_formatted[0]['name']
-    print(payload_issue_type)
 
     payload = {
     "fields": {
