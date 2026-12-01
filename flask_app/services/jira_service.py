@@ -4,7 +4,7 @@ import json
 import os
 from dotenv import load_dotenv
 load_dotenv()
-def create_jira():
+def create_jira(title):
     # Your Jira creation logic goes here
     # Load variables from .env
     jira_url = f"{os.getenv("JIRA_URL")}"
@@ -25,7 +25,7 @@ def create_jira():
             {
             "content": [
                 {
-                "text": "My first jira ticket",
+                "text": title,
                 "type": "text"
                 }
             ],

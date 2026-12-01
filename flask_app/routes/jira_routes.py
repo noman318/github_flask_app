@@ -16,6 +16,8 @@ def create_jira_route():
     if comment_body.strip() != "/jira":
         return jsonify({"message": "Ignored: comment is not /jira"}), 200
 
-    data, status = create_jira()
+    issue_title = (payload.get("issue") or {}).get("title") or "Untitled GitHub issue"
+
+    data, status = create_jira(issue_title)
 
     return jsonify(data), status
