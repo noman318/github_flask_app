@@ -7,7 +7,7 @@ load_dotenv()
 def create_jira(title):
     # Your Jira creation logic goes here
     # Load variables from .env
-    jira_url = f"{os.getenv("JIRA_URL")}"
+    jira_url = os.getenv("JIRA_URL")
 
     jira_api_token = os.getenv("API_TOKEN")
     jira_api_usrmail = os.getenv("USER_EMAIL")
