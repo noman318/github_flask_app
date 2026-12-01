@@ -8,6 +8,6 @@ jira_bp = Blueprint("jira", __name__)
 @require_api_key
 def create_jira_route():
 
-    response = create_jira()
+    data, status = create_jira()
 
-    return jsonify(response), response["status"]
+    return jsonify(data), status

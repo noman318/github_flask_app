@@ -79,4 +79,5 @@ def create_jira():
     else:
         print("Issue created, but Jira returned an empty response.")
 
-    return json.dumps(json.loads(response.text), sort_keys=True, indent=4, separators=(",", ": "))
+    data = response.json() if response.text else {}
+    return data, response.status_code
